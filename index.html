@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d0b">
+<title>GAINZ SMC PRO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d0b;color:#e8f0eb;font-family:Arial,sans-serif;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;margin:10px 0 22px}
+.logo{font-size:23px;font-weight:900;color:#b8ff35}
+.logo span{color:white}
+.status{font-size:11px;color:#b8ff35;border:1px solid #42651d;padding:7px 10px;border-radius:20px}
+h2{font-size:16px;margin-bottom:14px}
+.card{background:#111a15;border:1px solid #26352b;border-radius:15px;padding:16px;margin-bottom:14px}
+.small{font-size:11px;color:#829187}
+.price{font-size:29px;font-weight:bold;margin:8px 0}
+.green{color:#b8ff35}.red{color:#ff5656}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{background:#17221a;border-radius:10px;padding:12px}
+.metric strong{display:block;font-size:19px;margin-top:7px}
+.tabs{display:flex;gap:7px;margin:12px 0}
+button{background:#1b2920;border:1px solid #34483a;color:#dce8df;border-radius:8px;padding:9px 13px;font-weight:bold}
+button.active{background:#b8ff35;color:#071006;border-color:#b8ff35}
+canvas{width:100%;height:220px;display:block}
+.signal{font-size:25px;font-weight:900;color:#b8ff35;margin:10px 0}
+.line{height:1px;background:#29372e;margin:13px 0}
+input{width:100%;background:#0a110d;border:1px solid #34483a;border-radius:8px;color:white;padding:12px;margin:8px 0 14px;font-size:16px}
+.result{font-size:20px;font-weight:bold;color:#b8ff35}
+footer{text-align:center;color:#68766d;font-size:11px;padding:18px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">GAINZ <span>SMC PRO</span></div>
+ <div class="status">● DEMO DASHBOARD</div>
+</header>
+
+<div class="card">
+ <div class="row">
+  <div>
+   <div class="small">MARKET</div>
+   <h2 style="margin:5px 0">XAUUSD · Gold</h2>
+  </div>
+  <div class="status">SIMULATED DATA</div>
+ </div>
+ <div class="small">Demo price — not live market data</div>
+ <div class="price" id="price">2654.80</div>
+ <div class="row">
+  <span class="green">● Market Overview</span>
+  <span class="small">Example only</span>
+ </div>
+</div>
+
+<div class="grid">
+ <div class="metric">
+  <div class="small">MARKET BIAS</div>
+  <strong class="green">BULLISH</strong>
+ </div>
+ <div class="metric">
+  <div class="small">SIGNAL SCORE</div>
+  <strong>7 / 10</strong>
+ </div>
+ <div class="metric">
+  <div class="small">TIMEFRAME</div>
+  <strong id="tf">5 MIN</strong>
+ </div>
+ <div class="metric">
+  <div class="small">TRADE STATUS</div>
+  <strong style="color:#ffc857">WAIT</strong>
+ </div>
+</div>
+
+<div class="card" style="margin-top:14px">
+ <div class="row">
+  <h2>XAUUSD CHART</h2>
+  <span class="small">DEMO CANDLES</span>
+ </div>
+ <div class="tabs">
+  <button class="active" onclick="setTF('5 MIN',this)">5M</button>
+  <button onclick="setTF('15 MIN',this)">15M</button>
+  <button onclick="setTF('1 HOUR',this)">1H</button>
+  <button onclick="setTF('4 HOURS',this)">4H</button>
+ </div>
+ <canvas id="chart"></canvas>
+ <div class="small">Illustrative chart only. No live feed connected.</div>
+</div>
+
+<div class="card">
+ <h2>SMC MARKET STRUCTURE</h2>
+ <div class="row"><span class="small">Market Structure</span><strong class="green">BULLISH (DEMO)</strong></div>
+ <div class="line"></div>
+ <div class="row"><span class="small">BOS / CHoCH</span><strong>--</strong></div>
+ <div class="line"></div>
+ <div class="row"><span class="small">Liquidity BSL</span><strong>--</strong></div>
+ <div class="line"></div>
+ <div class="row"><span class="small">Liquidity SSL</span><strong>--</strong></div>
+ <div class="line"></div>
+ <div class="row"><span class="small">Order Block</span><strong>--</strong></div>
+ <div class="line"></div>
+ <div class="row"><span class="small">Fair Value Gap</span><strong>--</strong></div>
+</div>
+
+<div class="card">
+ <h2>TRADE SIGNAL</h2>
+ <div class="signal">WAIT</div>
+ <div class="small">No confirmed BUY or SELL signal.</div>
+ <div class="line"></div>
+ <div class="row"><span class="small">ENTRY</span><strong>--</strong></div>
+ <div class="line"></div>
+ <div class="row"><span class="small">STOP LOSS</span><strong>--</strong></div>
+ <div class="line"></div>
+ <div class="row"><span class="small">TAKE PROFIT</span><strong>--</strong></div>
+</div>
+
+<div class="card">
+ <h2>RISK CALCULATOR</h2>
+ <label class="small">ACCOUNT BALANCE ($)</label>
+ <input id="balance" type="number" value="100" min="0">
+ <label class="small">RISK PER TRADE (%)</label>
+ <input id="risk" type="number" value="1" min="0" max="100" step="0.1">
+ <div class="row">
+  <span class="small">MAXIMUM RISK</span>
+  <span class="result" id="riskAmount">$1.00</span>
+ </div>
+ <button style="width:100%;margin-top:14px" onclick="calculate()">CALCULATE RISK</button>
+</div>
+
+<div class="card">
+ <h2>SYSTEM STATUS</h2>
+ <div class="row"><span class="small">Dashboard UI</span><strong class="green">READY</strong></div>
+ <div class="line"></div>
+ <div class="row"><span class="small">Live Market Data</span><strong class="red">NOT CONNECTED</strong></div>
+ <div class="line"></div>
+ <div class="row"><span class="small">SMC Engine</span><strong style="color:#ffc857">NOT BUILT</strong></div>
+ <div class="line"></div>
+ <div class="row"><span class="small">Broker Connection</span><strong class="red">NOT CONNECTED</strong></div>
+</div>
+
+<footer>
+GAINZ SMC PRO · PHASE 1<br><br>
+Educational demo only. Not financial advice.
+</footer>
+
+<script>
+function setTF(value,button){
+ document.getElementById('tf').textContent=value;
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+}
+
+function calculate(){
+ const balance=Math.max(0,Number(document.getElementById('balance').value)||0);
+ const risk=Math.min(100,Math.max(0,Number(document.getElementById('risk').value)||0));
+ document.getElementById('riskAmount').textContent='$'+(balance*risk/100).toFixed(2);
+}
+
+const canvas=document.getElementById('chart');
+const ctx=canvas.getContext('2d');
+
+function drawChart(){
+ const w=canvas.clientWidth;
+ const h=220;
+ const dpr=window.devicePixelRatio||1;
+ canvas.width=w*dpr;
+ canvas.height=h*dpr;
+ ctx.scale(dpr,dpr);
+ ctx.clearRect(0,0,w,h);
+
+ for(let i=1;i<5;i++){
+  ctx.strokeStyle='#26352b';
+  ctx.beginPath();
+  ctx.moveTo(0,i*h/5);
+  ctx.lineTo(w,i*h/5);
+  ctx.stroke();
+ }
+
+ let values=[];
+ let p=105;
+ for(let i=0;i<35;i++){
+  p+=(Math.random()-.46)*18;
+  values.push(p);
+ }
+ const step=w/36;
+
+ values.forEach((v,i)=>{
+  const x=step*(i+1);
+  const up=i===0||v>=values[i-1];
+  const color=up?'#b8ff35':'#ff5656';
+  const body=Math.max(5,Math.abs((Math.random()*16)+5));
+  ctx.strokeStyle=color;
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.moveTo(x,v-body-7);
+  ctx.lineTo(x,v+body+7);
+  ctx.stroke();
+  ctx.fillRect(x-3,v-body/2,6,body);
+ });
+}
+drawChart();
+window.addEventListener('resize',drawChart);
+calculate();
+</script>
+</body>
+</html>
